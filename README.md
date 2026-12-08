@@ -42,3 +42,7 @@ Projects in the `featured` and `systems` collections share the main grid. Catego
 Guestbook notes and side-quest suggestions use the existing Formspree endpoint. Displayed guestbook comments are curated separately; submissions do not automatically become public comments. The secret side quest links to the guestbook rather than maintaining a visitor counter.
 
 `PORTFOLIO_UPDATE.md` records content sources and unresolved factual questions. Keep it as an editorial reference when updating project claims.
+
+## Known dev-console noise
+
+A hydration warning on `/` that only lists `fdprocessedid="..."` attributes on buttons and inputs comes from a browser extension (a form filler or password manager) that rewrites the page before React hydrates. It is not a bug in the site: it disappears in a private window with extensions off. Don't silence it with `suppressHydrationWarning`; if it gets in the way, disable the extension for `localhost`.

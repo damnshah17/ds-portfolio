@@ -86,18 +86,18 @@ export function FloatingComments({ comments }: FloatingCommentsProps) {
             }}
             className={`absolute ${layout.className}`}
           >
-            <div className="max-w-[230px] rounded-[1.5rem] border border-[#d5e8b4]/35 bg-[#062b20]/95 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.35)] backdrop-blur-md">
+            <div className="max-w-[230px] rounded-[1.5rem] border border-lime/35 bg-deep/95 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.35)] backdrop-blur-md">
               <div className="flex items-center gap-2">
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-[#d5e8b4] text-lg">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-lime text-lg">
                   {comment.emoji}
                 </span>
 
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#d5e8b4]">
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-lime">
                   {comment.name}
                 </p>
               </div>
 
-              <p className="mt-3 text-sm font-semibold leading-6 text-[#f7f3e8]">
+              <p className="mt-3 text-sm font-semibold leading-6 text-cream">
                 “{comment.message}”
               </p>
             </div>

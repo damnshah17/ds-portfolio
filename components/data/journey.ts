@@ -31,7 +31,7 @@ export const journeyItems: JourneyItem[] = [
     "location": "Binghamton, New York",
     "mode": "University software engineering",
     "status": "present",
-    "description": "Contributing to Watson Tech Talent, the university project marketplace previously described here as the Micro-Internship Platform.",
+    "description": "Contributing to Watson Tech Talent, the university's project marketplace that matches students with real micro-internships.",
     "details": [
       "Implemented BM25 applicant ranking and role-based workflows across students, sponsors, and administrators.",
       "Reduced manual outreach by 80% through segmented email and in-app notifications; reduced routine developer intervention by approximately 60% through admin operations tools.",
@@ -49,55 +49,6 @@ export const journeyItems: JourneyItem[] = [
       "GitHub Actions"
     ],
     "accent": "lime"
-  },
-  {
-    "id": "konze-developer-internship",
-    "period": "Jun 2024 - Dec 2024",
-    "title": "Software Engineer Intern",
-    "organization": "Konze Pvt Ltd",
-    "type": "experience",
-    "location": "Ahmedabad, India",
-    "mode": "Internship · On-site",
-    "description": "Contributed to KonDesk, a cloud-based CRM platform for education and migration consultants.",
-    "details": [
-      "Contributed to an OCR document-processing pipeline that extracted client-document text and cross-referenced eligibility checklists.",
-      "Reproduced and resolved defects across React state, Node.js/Express APIs, and third-party integrations.",
-      "Validated fixes through team testing in Git- and Jira-managed Agile sprints."
-    ],
-    "learned": "This role strengthened my practical full-stack development experience and showed me how software directly affects business productivity.",
-    "skills": [
-      "React",
-      "Node.js",
-      "Express",
-      "OCR",
-      "Git",
-      "Jira"
-    ],
-    "accent": "gold"
-  },
-  {
-    "id": "binghamton-ms",
-    "period": "Expected Dec 2026",
-    "title": "MS Computer Science — Artificial Intelligence Track",
-    "organization": "Binghamton University",
-    "type": "education",
-    "location": "Binghamton, New York, United States",
-    "mode": "Graduate education",
-    "status": "present",
-    "description": "MS Computer Science, Artificial Intelligence Track. GPA: 3.97/4.0. Expected graduation: December 2026.",
-    "details": [
-      "Coursework includes systems programming, computer vision, algorithms, deep learning, AI, machine learning, and web programming."
-    ],
-    "learned": "Graduate school has helped me connect theory with real systems, especially in the space between applied AI and software engineering.",
-    "skills": [
-      "Algorithms",
-      "Deep Learning",
-      "Computer Vision",
-      "Systems Programming",
-      "Machine Learning",
-      "AI"
-    ],
-    "accent": "cream"
   },
   {
     "id": "binghamton-tech-support",
@@ -121,6 +72,55 @@ export const journeyItems: JourneyItem[] = [
       "Networking",
       "Customer Support",
       "Printers"
+    ],
+    "accent": "gold"
+  },
+  {
+    "id": "binghamton-ms",
+    "period": "Present",
+    "title": "MS Computer Science — Artificial Intelligence Track",
+    "organization": "Binghamton University",
+    "type": "education",
+    "location": "Binghamton, New York, United States",
+    "mode": "Graduate education",
+    "status": "present",
+    "description": "MS Computer Science, Artificial Intelligence Track. GPA: 3.97/4.0.",
+    "details": [
+      "Coursework includes systems programming, computer vision, algorithms, deep learning, AI, machine learning, and web programming."
+    ],
+    "learned": "Graduate school has helped me connect theory with real systems, especially in the space between applied AI and software engineering.",
+    "skills": [
+      "Algorithms",
+      "Deep Learning",
+      "Computer Vision",
+      "Systems Programming",
+      "Machine Learning",
+      "AI"
+    ],
+    "accent": "cream"
+  },
+  {
+    "id": "konze-developer-internship",
+    "period": "Jun 2024 - Dec 2024",
+    "title": "Software Engineer Intern",
+    "organization": "Konze Pvt Ltd",
+    "type": "experience",
+    "location": "Ahmedabad, India",
+    "mode": "Internship · On-site",
+    "description": "Contributed to KonDesk, a cloud-based CRM platform for education and migration consultants.",
+    "details": [
+      "Contributed to an OCR document-processing pipeline that extracted client-document text and cross-referenced eligibility checklists.",
+      "Reproduced and resolved defects across React state, Node.js/Express APIs, and third-party integrations.",
+      "Validated fixes through team testing in Git- and Jira-managed Agile sprints."
+    ],
+    "learned": "This role strengthened my practical full-stack development experience and showed me how software directly affects business productivity.",
+    "skills": [
+      "React",
+      "Node.js",
+      "Express",
+      "OCR",
+      "Git",
+      "Jira"
     ],
     "accent": "gold"
   },
@@ -175,34 +175,6 @@ export const journeyItems: JourneyItem[] = [
       "Feature Engineering"
     ],
     "accent": "gold"
-  },
-  {
-    "id": "jpmorgan-forage",
-    "period": "Nov 2025",
-    "title": "JPMorganChase - Software Engineering Job Simulation",
-    "organization": "Forage",
-    "type": "simulation",
-    "location": "United States",
-    "mode": "Remote",
-    "description": "Completed a backend-focused software engineering simulation involving Kafka, Spring Boot, transaction processing, and REST API development.",
-    "details": [
-      "Integrated Kafka into a Spring Boot microservice to consume and deserialize transaction messages.",
-      "Implemented transaction validation and persistence using Spring Data JPA and an H2 SQL database.",
-      "Modeled user records, updated balances, and connected transaction workflows to relational data.",
-      "Connected the service to an external REST Incentive API using RestTemplate.",
-      "Built a REST endpoint for querying user balances and verified behavior through Maven tests and debugger inspection."
-    ],
-    "learned": "This simulation helped me understand backend service boundaries, message-driven workflows, and how financial transaction systems depend on reliable validation and persistence.",
-    "skills": [
-      "Spring Boot",
-      "Kafka",
-      "Java",
-      "Spring Data JPA",
-      "REST APIs",
-      "H2 Database",
-      "Maven"
-    ],
-    "accent": "lime"
   },
   {
     "id": "rushiraj-foundation",

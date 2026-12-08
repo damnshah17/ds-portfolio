@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { X } from "lucide-react"
+import Link from "next/link"
+import { Feather, X } from "lucide-react"
 import { SectionLink } from "@/components/navigation/SectionLink"
 
 const links = [
@@ -22,40 +23,23 @@ export function DynamicIslandNav() {
   const shouldShowFullNav = isHome || isOpen
 
   useEffect(() => {
-    function updateActiveSection() {
-      const viewportCheckPoint = window.innerHeight * 0.35
-
-      let currentSection = "home"
-
-      for (const link of links) {
-        const section = document.getElementById(link.id)
-
-        if (!section) continue
-
-        const rect = section.getBoundingClientRect()
-
-        if (rect.top <= viewportCheckPoint && rect.bottom >= viewportCheckPoint) {
-          currentSection = link.id
-          break
+    // Fires only when a section crosses the line 35% down the viewport,
+    // instead of measuring every section on every scroll event.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          setActiveSection(entry.target.id)
+          if (entry.target.id === "home") setIsOpen(false)
         }
-      }
-
-      setActiveSection(currentSection)
-
-      if (currentSection === "home") {
-        setIsOpen(false)
-      }
+      },
+      { rootMargin: "-35% 0px -65% 0px" },
+    )
+    for (const link of links) {
+      const section = document.getElementById(link.id)
+      if (section) observer.observe(section)
     }
-
-    updateActiveSection()
-
-    window.addEventListener("scroll", updateActiveSection, { passive: true })
-    window.addEventListener("resize", updateActiveSection)
-
-    return () => {
-      window.removeEventListener("scroll", updateActiveSection)
-      window.removeEventListener("resize", updateActiveSection)
-    }
+    return () => observer.disconnect()
   }, [])
 
   function handleNavigate() {
@@ -78,7 +62,7 @@ export function DynamicIslandNav() {
         onMouseLeave={() => {
           if (!isHome) setIsOpen(false)
         }}
-        className="pointer-events-auto flex max-w-full items-center overflow-hidden rounded-3xl border border-[#f7f3e8]/20 bg-[#0b3528]/90 px-2 py-2 shadow-[0_12px_35px_rgba(0,0,0,0.22)] backdrop-blur-xl"
+        className="pointer-events-auto flex max-w-full items-center overflow-hidden rounded-3xl border border-cream/20 bg-[#0b3528]/90 px-2 py-2 shadow-[0_12px_35px_rgba(0,0,0,0.22)] backdrop-blur-xl"
       >
         {!isHome ? (
           <button
@@ -86,7 +70,7 @@ export function DynamicIslandNav() {
             onClick={() => setIsOpen((value) => !value)}
             aria-label={isOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={isOpen}
-            className="flex h-10 shrink-0 items-center justify-center rounded-full bg-[#d5e8b4] px-4 text-sm font-bold text-[#0b2f23] transition hover:bg-[#f7f3e8]"
+            className="flex h-10 shrink-0 items-center justify-center rounded-full bg-lime px-4 text-sm font-bold text-forest transition hover:bg-cream"
           >
             {isOpen ? <X size={18} /> : "DS"}
           </button>
@@ -101,7 +85,7 @@ export function DynamicIslandNav() {
               transition={{ duration: 0.1, ease: "easeOut" }}
               className="overflow-hidden"
             >
-              <div className="flex flex-wrap justify-center items-center gap-1 px-2 md:gap-2">
+              <div className="flex max-w-[calc(100vw-5rem)] flex-nowrap items-center gap-1 overflow-x-auto px-2 [scrollbar-width:none] md:gap-2">
                 {links.map((link) => {
                   const isActive = activeSection === link.id
 
@@ -113,14 +97,14 @@ export function DynamicIslandNav() {
                       aria-current={isActive ? "location" : undefined}
                       className={`relative whitespace-nowrap rounded-full px-3 py-2 text-xs font-medium transition md:px-4 md:text-sm ${
                         isActive
-                          ? "text-[#0b2f23]"
-                          : "text-[#e7eadf] hover:bg-white/10 hover:text-[#d5e8b4]"
+                          ? "text-forest"
+                          : "text-[#e7eadf] hover:bg-white/10 hover:text-lime"
                       }`}
                     >
                       {isActive ? (
                         <motion.span
                           layoutId="nav-active-pill"
-                          className="absolute inset-0 rounded-full bg-[#f7f3e8]"
+                          className="absolute inset-0 rounded-full bg-cream"
                           transition={{
                             type: "spring",
                             stiffness: 320,
@@ -133,6 +117,12 @@ export function DynamicIslandNav() {
                     </SectionLink>
                   )
                 })}
+                <Link
+                  href="/sky"
+                  className="ml-1 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-lime/15 px-3 py-2 text-xs font-semibold text-lime transition hover:bg-lime hover:text-forest md:px-4 md:text-sm"
+                >
+                  <Feather size={14} aria-hidden="true" /> Sky
+                </Link>
               </div>
             </motion.div>
           ) : (
@@ -144,7 +134,7 @@ export function DynamicIslandNav() {
               className="overflow-hidden"
             >
               <div className="flex items-center gap-2 px-3">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#d5e8b4]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-lime" />
                 <span className="whitespace-nowrap text-xs font-medium text-[#e7eadf]">
                   {activeLabel}
                 </span>
