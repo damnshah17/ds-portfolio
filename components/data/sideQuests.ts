@@ -310,7 +310,7 @@ export const shelfPicks: ShelfPick[] = [
     status: "Sketch",
     emoji: "✏️",
     line: "An abstract face study with faceless-art energy.",
-    image: "/side-quests/shelf/sketch-01.jpg",
+    image: "/side-quests/shelf/sketch-01.webp",
   },
   {
     title: "Naruto Sketch",

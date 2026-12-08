@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+@theme {
+  --color-deep: #062b20;
+  --color-forest: #0b2f23;
+  --color-pine: #0a3a2b;
+  --color-fern: #174b38;
+  --color-moss: #3b7358;
+  --color-mist: #8aa78f;
+  --color-sage: #b9c8ba;
+  --color-lime: #d5e8b4;
+  --color-cream: #f7f3e8;
+  --color-gold: #e1aa66;
+  --color-pink: #f0a6c8;
+  --color-sky: #9ad7f5;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -38,6 +55,38 @@ section {
 .project-link { border: 1px solid #3b7358; border-radius: 999px; padding: .65rem 1rem; font-size: .875rem; font-weight: 600; }
 .project-link:hover { background: #e4ead7; }
 
+.story-bird-art { width: 100%; overflow: visible; display: block; }
+.story-eyes { transform-box: fill-box; transform-origin: center; animation: story-blink 6s infinite; }
+@keyframes story-blink { 0%, 44%, 48%, 100% { transform: scaleY(1); } 46% { transform: scaleY(.12); } }
+
+/* ---------- companion bird (classic site) ---------- */
+/* The drawn bird is only a fallback: hidden unless the 3D companion opts out
+   (reduced motion, no WebGL, data saver), so nobody sees a flash of the old bird. */
+.story-static-bird { visibility: hidden; }
+html[data-companion="static"] .story-static-bird { visibility: visible; }
+.world-panel .story-static-bird { visibility: hidden !important; }
+.perch-spot { display: inline-block; width: 0; height: 1em; margin-left: .9rem; vertical-align: -0.15em; }
+.companion-3d { position: fixed; left: 0; top: 0; z-index: 35; pointer-events: none; will-change: transform; }
+.companion-shadow {
+  position: absolute; left: 50%; top: var(--foot, 50%); width: 46px; height: 8px; margin: -4px 0 0 -23px;
+  border-radius: 50%; background: radial-gradient(rgb(6 43 32 / .45), transparent 70%);
+  opacity: 0; transition: opacity .3s;
+}
+.companion-3d[data-perched="true"] .companion-shadow { opacity: 1; }
+.companion-hit {
+  position: fixed; left: 0; top: 0; z-index: 36; padding: 0; border: 0; border-radius: 999px;
+  background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.companion-hit:focus-visible { outline: 3px solid #e1aa66; outline-offset: 2px; }
+.companion-bubble-3d { position: fixed; left: 0; top: 0; z-index: 37; pointer-events: none; }
+.companion-bubble-3d p {
+  position: absolute; bottom: 0; left: 0; width: max-content; max-width: 15rem; margin: 0;
+  transform: translateX(-50%); border-radius: 1rem; padding: .55rem .8rem;
+  font-size: .8rem; font-weight: 600; line-height: 1.35; color: #062b20; background: #d5e8b4;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .22); animation: companion-bubble-in .25s ease-out both;
+}
+@keyframes companion-bubble-in { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -46,3 +95,80 @@ section {
     transition-duration: .01ms !important;
   }
 }
+
+/* ---------- 3D world ---------- */
+.world-glass {
+  background: rgb(6 43 32 / 0.55);
+  border: 1px solid rgb(247 243 232 / 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.world-kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  margin-right: 0.3em;
+  padding: 0.05em 0.4em;
+  border: 1px solid rgb(247 243 232 / 0.35);
+  border-radius: 0.35rem;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+}
+.world-label {
+  display: inline-block;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-family: ui-serif, Georgia, serif;
+  font-size: 0.95rem;
+  color: #062b20;
+  background: color-mix(in srgb, var(--accent, #d5e8b4) 88%, white);
+  box-shadow: 0 6px 18px rgb(6 43 32 / 0.22);
+  user-select: none;
+}
+.world-tooltip {
+  display: inline-block;
+  white-space: nowrap;
+  border-radius: 0.6rem;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #f7f3e8;
+  background: rgb(6 43 32 / 0.85);
+  user-select: none;
+}
+.world-panel section { scroll-margin-top: 72px; }
+
+.sky-gradient { background: linear-gradient(to bottom, #5fb3e3 0%, #9ad7f5 45%, #f2ead9 100%); }
+@keyframes world-fade-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.world-fade-in { animation: world-fade-in .6s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .world-fade-in { animation: none; } }
+
+/* ---------- tactile "clay" cards: soft depth so the bird has something real to sit on ---------- */
+.clay {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .09),
+    inset 0 -12px 26px rgb(0 0 0 / .16),
+    0 2px 0 rgb(0 0 0 / .14),
+    0 24px 46px -20px rgb(0 0 0 / .6);
+  transition: translate .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+}
+.clay-light {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .75),
+    inset 0 -12px 24px rgb(6 43 32 / .07),
+    0 2px 0 rgb(6 43 32 / .08),
+    0 22px 40px -20px rgb(6 43 32 / .38);
+  transition: translate .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+}
+.clay:hover, .clay-light:hover { translate: 0 -3px; }
+.clay:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .11),
+    inset 0 -12px 26px rgb(0 0 0 / .16),
+    0 3px 0 rgb(0 0 0 / .14),
+    0 32px 56px -22px rgb(0 0 0 / .65);
+}
+/* the card gives a little under the bird's weight */
+[data-bird-on] { animation: perch-dip .55s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes perch-dip { 0% { translate: 0 0; } 35% { translate: 0 4px; } 100% { translate: 0 1px; } }

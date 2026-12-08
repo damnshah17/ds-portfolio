@@ -11,11 +11,11 @@ type PortalProjectCardProps = {
 }
 
 const accentClasses = {
-  lime: "bg-[#d5e8b4] text-[#0b2f23]",
-  gold: "bg-[#e1aa66] text-[#0b2f23]",
-  sky: "bg-[#9ad7f5] text-[#0b2f23]",
-  pink: "bg-[#f0a6c8] text-[#0b2f23]",
-  cream: "bg-[#f7f3e8] text-[#0b2f23]",
+  lime: "bg-lime text-forest",
+  gold: "bg-gold text-forest",
+  sky: "bg-sky text-forest",
+  pink: "bg-pink text-forest",
+  cream: "bg-cream text-forest",
 }
 
 export function PortalProjectCard({
@@ -25,23 +25,25 @@ export function PortalProjectCard({
 }: PortalProjectCardProps) {
   return (
     <motion.button
+      data-perch="edge"
       type="button"
       aria-haspopup="dialog"
       layout
       initial={{ opacity: 0, y: 18, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
       exit={{ opacity: 0, y: -18, scale: 0.97 }}
       transition={{
         duration: 0.28,
         ease: "easeOut",
-        delay: index * 0.04,
+        delay: (index % 3) * 0.06,
       }}
-      whileHover={{ y: -8, scale: 1.02 }}
+      whileHover={{ y: -5, scale: 1.01 }}
       onClick={() => onOpen(project)}
-      className="group relative min-h-[280px] overflow-hidden rounded-[1.75rem] border border-[#f7f3e8]/12 bg-[#0b2f23] p-5 text-left shadow-[0_20px_55px_rgba(6,43,32,0.16)] transition hover:border-[#d5e8b4]/45"
+      className="group relative min-h-[280px] overflow-hidden rounded-[1.75rem] border border-cream/12 bg-forest p-5 text-left shadow-[0_20px_55px_rgba(6,43,32,0.16)] transition hover:border-lime/45"
     >
-      <div className="pointer-events-none absolute -right-16 -top-16 h-36 w-36 rounded-full bg-[#d5e8b4]/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-20 -left-16 h-36 w-36 rounded-full bg-[#f7f3e8]/5 blur-3xl" />
+      <div className="pointer-events-none absolute -right-16 -top-16 h-36 w-36 rounded-full bg-lime/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-20 -left-16 h-36 w-36 rounded-full bg-cream/5 blur-3xl" />
 
       <div className="relative flex items-start justify-between gap-4">
         <div className="flex flex-wrap gap-2">
@@ -51,18 +53,18 @@ export function PortalProjectCard({
             {project.category}
           </span>
 
-          {project.year && <span className="rounded-full border border-white/15 px-3 py-1 text-xs text-[#b9c8ba]">
+          {project.year && <span className="rounded-full border border-white/15 px-3 py-1 text-xs text-sage">
             {project.year}
           </span>}
         </div>
 
-        <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#b9c8ba] transition group-hover:border-[#d5e8b4]/50 group-hover:text-[#d5e8b4]">
+        <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-sage transition group-hover:border-lime/50 group-hover:text-lime">
           Open
         </span>
       </div>
 
       <div className="relative mt-8">
-        <h4 className="font-serif text-3xl leading-[1.05] tracking-[-0.05em] text-[#f7f3e8]">
+        <h4 className="font-serif text-3xl leading-[1.05] tracking-[-0.05em] text-cream">
           {project.title}
           <span className="block text-[#8fb49a]">{project.subtitle}</span>
         </h4>
@@ -75,13 +77,13 @@ export function PortalProjectCard({
           {project.stack.slice(0, 4).map((tool) => (
             <span
               key={tool}
-              className="rounded-full border border-white/15 px-3 py-1 text-xs text-[#b9c8ba]"
+              className="rounded-full border border-white/15 px-3 py-1 text-xs text-sage"
             >
               {tool}
             </span>
           ))}
         </div>
-        <div className="mt-5 border-t border-white/15 pt-4 text-xs leading-6 text-[#d5e8b4]">
+        <div className="mt-5 border-t border-white/15 pt-4 text-xs leading-6 text-lime">
           {project.metrics.slice(0, 2).map((metric) => <p key={metric}>{metric}</p>)}
         </div>
       </div>
